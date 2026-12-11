@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/EffizienzAgent/mailsync/compare/v0.4.0...v0.4.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **backfill:** writing doc methods accept POST only ([#32](https://github.com/EffizienzAgent/mailsync/issues/32)) ([7a337be](https://github.com/EffizienzAgent/mailsync/commit/7a337bef5afe3b320833bbe90c316d6df44bc3b0))
+
 ## [0.4.0](https://github.com/EffizienzAgent/mailsync/compare/v0.3.1...v0.4.0) (2026-11-03)
 
 
