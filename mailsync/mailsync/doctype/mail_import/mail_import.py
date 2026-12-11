@@ -43,10 +43,10 @@ class MailImport(Document):
 		finally:
 			jobs.logout(server)
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def start_scan(self):
 		jobs.start(self.name, "scan")
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def start_import(self):
 		jobs.start(self.name, "import")

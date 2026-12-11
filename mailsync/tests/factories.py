@@ -6,6 +6,14 @@ import frappe
 from frappe.utils import add_days, now_datetime
 
 
+def http_methods(fn):
+	"""The HTTP methods frappe allows for a whitelisted function, as a set without QUERY.
+
+	Newer frappe stores a tuple and adds QUERY wherever GET is allowed; older frappe keeps a list
+	without QUERY. The set reads the same on both."""
+	return set(frappe.allowed_http_methods_for_whitelisted_func[fn]) - {"QUERY"}
+
+
 def unique(prefix):
 	return f"{prefix} {uuid.uuid4().hex[:12]}"
 
