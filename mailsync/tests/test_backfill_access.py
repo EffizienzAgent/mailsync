@@ -1,7 +1,9 @@
 import frappe
 from frappe.tests import IntegrationTestCase
 
-from mailsync.tests.factories import make_account, make_import, make_user
+from mailsync.mailsync.doctype.mail_import.mail_import import MailImport
+from mailsync.mailsync.doctype.mail_import_address.mail_import_address import MailImportAddress
+from mailsync.tests.factories import http_methods, make_account, make_import, make_user
 
 
 class TestBackfillAccess(IntegrationTestCase):
@@ -80,3 +82,14 @@ class TestBackfillAccess(IntegrationTestCase):
 		self.assertFalse(frappe.has_permission("Mail Import Message", "write", self.message))
 		self.assertFalse(frappe.has_permission("Mail Ignored Address", "read"))
 		self.assertTrue(frappe.has_permission("Mail Ignored Address", "create"))
+
+	def test_writing_doc_methods_are_post_only(self):
+		for fn in (
+			MailImport.start_scan,
+			MailImport.start_import,
+			MailImportAddress.create_contact,
+			MailImportAddress.add_to_contact,
+			MailImportAddress.ignore,
+		):
+			with self.subTest(fn=fn.__name__):
+				self.assertEqual(http_methods(fn), {"POST"})
