@@ -35,7 +35,7 @@ jobs:
         image: redis:8-alpine
         ports: ['6379:6379']
       greenmail:
-        image: greenmail/standalone:2.1.5
+        image: greenmail/standalone:2.1.19
         ports: ['3143:3143']
         env:
           GREENMAIL_OPTS: -Dgreenmail.setup.test.all -Dgreenmail.hostname=0.0.0.0 -Dgreenmail.auth.disabled
